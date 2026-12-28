@@ -149,7 +149,7 @@ fn pressed_on_box(app: &StudioApp, ctx: &egui::Context) -> bool {
         })
     });
     // A bar with no room for the icon has nothing to press there.
-    rect.width() >= BUTTON_W && at.is_some_and(|at| !crate::modal::up(ctx) && ctx.layer_id_at(at).is_none_or(|l| l.order == egui::Order::Background))
+    at.is_some_and(|at| !crate::modal::up(ctx) && ctx.layer_id_at(at).is_none_or(|l| l.order == egui::Order::Background))
 }
 
 /// Takes this frame's typing out of the input, so none of it reaches the handlers after the box's.
