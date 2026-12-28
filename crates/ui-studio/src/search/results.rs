@@ -9,7 +9,7 @@ use transit_model::{ClipId, Session, Track, TrackId};
 pub(crate) const GROUP_MAX: usize = 8;
 
 /// Added to the rank of a command that cannot run now.
-const UNAVAILABLE: u8 = 10;
+const UNAVAILABLE: u8 = 0;
 
 /// What a result stands for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
