@@ -214,7 +214,7 @@ pub(crate) fn show(app: &mut StudioApp, ui: &mut Ui) {
             let over = |r: Rect| ctx.input(|i| i.pointer.interact_pos().is_some_and(|at| r.contains(at)));
             let (press, release) = ctx.input(|i| (i.pointer.any_pressed(), i.pointer.any_released()));
             let inside = over(p.response.rect);
-            if press && !inside && !over(rect) {
+            if press && !release && !inside && !over(rect) {
                 close(app, &ctx);
             } else if release || press && inside {
                 // A press on the list (a disabled row, the scroll bar) keeps the typing. egui takes
