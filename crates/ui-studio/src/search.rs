@@ -349,7 +349,7 @@ fn row(ui: &mut Ui, h: &Hit, chosen: bool) -> egui::Response {
     let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), c::ROW_HEIGHT), Sense::hover());
     // Known by its result, not its place: a click that began on a row which another result has
     // replaced since takes nothing.
-    let resp = ui.interact(r, egui::Id::new(("search_result", h.target)), sense);
+    let resp = ui.interact(r, ui.id().with(r.min.y as i32), sense);
     if !ui.is_rect_visible(r) {
         return resp;
     }
