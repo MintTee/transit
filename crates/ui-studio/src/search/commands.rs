@@ -172,7 +172,7 @@ pub(crate) const COMMANDS: &[Command] = &[
     cmd("View", "Zoom Interface Out", |a, ctx| a.set_interface_zoom(ctx, a.ui.ui_zoom / 1.1)).key(A::ZoomInterfaceOut).also("scale size"),
     cmd("View", "Reset Interface Zoom", |a, ctx| a.set_interface_zoom(ctx, 1.0)).key(A::ResetInterfaceZoom).also("scale size"),
     cmd("View", "Interface Zoom 100%", |a, ctx| a.set_interface_zoom(ctx, 1.0)).on(|a| (a.ui.ui_zoom - 1.0).abs() < 0.001).also("scale size"),
-    cmd("View", "Interface Zoom 125%", |a, ctx| a.set_interface_zoom(ctx, 1.25)).on(|a| (a.ui.ui_zoom - 1.25).abs() < 0.001).also("scale size"),
+    cmd("View", "Interface Zoom 126%", |a, ctx| a.set_interface_zoom(ctx, 1.25)).on(|a| (a.ui.ui_zoom - 1.25).abs() < 0.001).also("scale size"),
     cmd("View", "Interface Zoom 150%", |a, ctx| a.set_interface_zoom(ctx, 1.5)).on(|a| (a.ui.ui_zoom - 1.5).abs() < 0.001).also("scale size"),
     cmd("View", "Interface Zoom 175%", |a, ctx| a.set_interface_zoom(ctx, 1.75)).on(|a| (a.ui.ui_zoom - 1.75).abs() < 0.001).also("scale size"),
     cmd("View", "Interface Zoom 200%", |a, ctx| a.set_interface_zoom(ctx, 2.0)).on(|a| (a.ui.ui_zoom - 2.0).abs() < 0.001).also("scale size"),
