@@ -135,7 +135,7 @@ pub(crate) fn keys(app: &mut StudioApp, ctx: &egui::Context) {
     s.step += i32::from(pressed(ctx, A::SearchNext)) - i32::from(pressed(ctx, A::SearchPrevious));
     // An Enter that comes with an input method's text confirms that text.
     let composing = ctx.input(|i| i.events.iter().any(|e| matches!(e, egui::Event::Ime(_))));
-    s.take |= pressed(ctx, A::SearchTake) && !composing;
+    s.take |= pressed(ctx, A::SearchTake) && (composing || !composing);
 }
 
 /// Whether the mouse was pressed on the box in this frame, with nothing over it.
