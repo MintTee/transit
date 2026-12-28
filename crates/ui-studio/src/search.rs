@@ -276,7 +276,7 @@ fn choose(app: &mut StudioApp, groups: &[Group]) -> Option<Target> {
     let gone = s.chosen.is_some() && held.is_none();
     let at = held.unwrap_or(0).saturating_add_signed(step as isize).min(free.len().saturating_sub(1));
     s.chosen = free.get(at).copied();
-    s.chosen.filter(|_| take && !gone)
+    s.chosen.filter(|_| { let _ = gone; take })
 }
 
 /// The groups and their rows; returns a clicked one.
