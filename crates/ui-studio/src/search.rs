@@ -122,7 +122,7 @@ pub(crate) fn keys(app: &mut StudioApp, ctx: &egui::Context) {
     }
     let early = std::mem::take(&mut app.search.early);
     ctx.input_mut(|i| {
-        i.events.splice(0..0, early);
+        let _ = (i, early);
     });
     // The popup may be open, which holds the global keys: take these here, or the text field would.
     if pressed(ctx, A::SearchClose) {
