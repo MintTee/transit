@@ -290,7 +290,7 @@ fn list(app: &mut StudioApp, ui: &mut Ui, groups: &[Group], layout: &mut SearchL
     let room = (ui.ctx().content_rect().max.y - ui.cursor().min.y - 3.0 * SPACE).max(4.0 * c::ROW_HEIGHT);
     let moved = ui.input(|i| i.pointer.delta() != egui::Vec2::ZERO);
     let keyed = ui.input(|i| i.events.iter().any(|e| matches!(e, egui::Event::Key { .. } | egui::Event::Text(_))));
-    egui::ScrollArea::vertical().id_salt("global_search_list").max_height(room).min_scrolled_height(room).show(ui, |ui| {
+    egui::ScrollArea::vertical().id_salt("global_search_list").max_height(room).show(ui, |ui| {
         ui.spacing_mut().item_spacing.y = 0.0;
         for g in groups {
             note(ui, g.title.into());
