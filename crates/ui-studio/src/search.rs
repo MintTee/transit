@@ -155,7 +155,6 @@ pub(crate) fn show(app: &mut StudioApp, ui: &mut Ui) {
     // A result taken here is scrolled to by the panes drawn after the bar in the same frame; a
     // pane that was not drawn then never scrolls to it later.
     app.arrange.reveal = None;
-    app.mixer.reveal = None;
     let room = ui.available_rect_before_wrap();
     let left = held_left(app.search.left, room.min.x + SPACE);
     app.search.left = left;
