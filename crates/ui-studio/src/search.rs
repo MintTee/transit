@@ -374,7 +374,7 @@ impl StudioApp {
     /// collapsed groups around it. A hidden track cannot be shown so: the Hidden Tracks window opens.
     pub(crate) fn go_to_track(&mut self, t: TrackId) {
         if self.reveal_track(t) {
-            self.click_header(t, false, false);
+            self.focus_header(t, false);
         }
     }
 
