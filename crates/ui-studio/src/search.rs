@@ -109,8 +109,6 @@ pub(crate) fn keys(app: &mut StudioApp, ctx: &egui::Context) {
         if app.search.open {
             // The field gets the keyboard when it is drawn, later in this frame: until then what is
             // typed is the box's.
-            let typed = take_typing(ctx);
-            app.search.query.push_str(&typed);
         }
         return;
     }
