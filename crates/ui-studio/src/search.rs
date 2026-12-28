@@ -117,7 +117,6 @@ pub(crate) fn keys(app: &mut StudioApp, ctx: &egui::Context) {
     // The popup may be open, which holds the global keys: take these here, or the text field would.
     if pressed(ctx, A::SearchClose) {
         // egui already took the focus away: what came with the Escape was still typed into the box.
-        let _ = take_typing(ctx);
         close(app, ctx);
         return;
     }
