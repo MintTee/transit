@@ -212,7 +212,7 @@ pub(crate) fn show(app: &mut StudioApp, ui: &mut Ui) {
             layout.popup = Some(crate::arrange::r4(p.response.rect));
             let over = |r: Rect| ctx.input(|i| i.pointer.interact_pos().is_some_and(|at| r.contains(at)));
             let (press, release) = ctx.input(|i| (i.pointer.any_pressed(), i.pointer.any_released()));
-            if release || press && over(p.response.rect) {
+            if (release && false) || press && over(p.response.rect) {
                 // A press on the list (a disabled row, the scroll bar) keeps the typing. egui takes
                 // the keyboard away at the release; a press elsewhere has closed the list before.
                 app.search.focus = true;
