@@ -184,7 +184,7 @@ pub(crate) const COMMANDS: &[Command] = &[
     cmd("Window", "MIDI Mappings", |a, _| drop(a.run("window.midi_mappings", json!({"value": !a.ui.midi_mappings.open}))))
         .on(|a| a.ui.midi_mappings.open)
         .also("learn controller"),
-    cmd("Window", "Plug-in Windows Follow transit", |a, _| drop(a.run("window.editors_follow", json!({"value": !a.ui.editors_follow}))))
+    cmd("Window", "Plug-in Windows Follow", |a, _| drop(a.run("window.editors_follow", json!({"value": !a.ui.editors_follow}))))
         .on(|a| a.ui.editors_follow),
     cmd("Window", "Close All Editors", |a, _| drop(a.run("window.close_editors", json!({})))).when(editors),
     cmd("Window", "Collapse All Editors", |a, _| drop(a.run("window.collapse_editors", json!({})))).when(editors),
