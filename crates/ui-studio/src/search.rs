@@ -179,14 +179,14 @@ pub(crate) fn show(app: &mut StudioApp, ui: &mut Ui) {
             .gap(c::COMBO_POPUP_GAP)
             .show(|ui| {
                 ui.set_width(LIST_W.min(ui.ctx().content_rect().width() - 4.0 * SPACE));
-                if compact {
-                    field(app, ui);
-                }
                 // After the field, so Enter takes from what this frame's typing finds.
                 if !blank(app) {
                     let groups = results::find(app, &app.search.query);
                     taken = choose(app, &groups);
                     taken = list(app, ui, &groups, &mut layout).or(taken);
+                }
+                if compact {
+                    field(app, ui);
                 }
             });
         if let Some(p) = popup {
