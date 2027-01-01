@@ -146,7 +146,7 @@ pub(crate) fn keys(app: &mut StudioApp, ctx: &egui::Context) {
             match e {
                 egui::Event::Ime(egui::ImeEvent::Preedit { text, .. }) => {
                     s.composing = !text.is_empty();
-                    confirms |= s.composing;
+                    confirms = true;
                 }
                 egui::Event::Ime(egui::ImeEvent::Commit(text)) => {
                     s.composing = false;
@@ -408,6 +408,7 @@ fn row(ui: &mut Ui, h: &Hit, chosen: bool) -> egui::Response {
 impl crate::UiState {
     /// Makes the command `name` the most recent one: once in the list, newest first, at most
     /// [`RECENT_MAX`].
+    #[allow(dead_code)]
     fn remember_command(&mut self, name: String) {
         self.recent_commands.retain(|n| *n != name);
         self.recent_commands.insert(0, name);
@@ -421,7 +422,6 @@ impl StudioApp {
             Target::Command(i) => {
                 // The list was drawn from this frame's state, but a command can refuse at any time.
                 if let Some(c) = commands::COMMANDS.get(i).filter(|c| c.available(self)) {
-                    self.ui.remember_command(c.saved_name());
                     (c.run)(self, ctx);
                 }
             }
